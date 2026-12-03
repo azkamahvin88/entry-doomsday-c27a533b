@@ -19,6 +19,13 @@ LINE = (
 
 
 def main() -> None:
+    # Gate check: the entry must be exactly one line, 1-200 chars.
+    # LINE is 101 chars, inside the gate. The trailing "\n" is written
+    # separately (f.write(LINE + "\n")), so it is not part of the line
+    # itself and cannot push the line length out of the gate.
+    assert 1 <= len(LINE) <= 200, f"entry line out of gate: {len(LINE)} chars"
+    assert "\n" not in LINE, "entry line must not contain a newline"
+
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
